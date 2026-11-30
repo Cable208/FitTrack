@@ -15,6 +15,39 @@
                 + Log Workout
             </a>
 
+            <!-- Workout search and filtering -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-8">
+                    <input type="text" id="searchWorkout"
+                        class="form-control"
+                        placeholder="Search exercises..."
+                        aria-label="Search exercises">
+                </div>
+
+                <div class="col-md-4">
+                    <select id="muscleFilter" class="form-select"
+                        aria-label="Filter by muscle group">
+                        <option value="">All Muscle Groups</option>
+                        <option>Chest</option>
+                        <option>Back</option>
+                        <option>Shoulders</option>
+                        <option>Biceps</option>
+                        <option>Triceps</option>
+                        <option>Forearms</option>
+                        <option>Quads</option>
+                        <option>Hamstrings</option>
+                        <option>Glutes</option>
+                        <option>Calves</option>
+                        <option>Adductors</option>
+                        <option>Abductors</option>
+                        <option>Core</option>
+                        <option>Full Body</option>
+                    </select>
+                </div>
+
+            </div>
+
             <!-- Workout directory -->
             <div class="table-responsive">
                 <table class="table table-bordered table-striped table-hover">
@@ -34,7 +67,7 @@
                     <!-- Display workout records -->
                     <% for(let count = 0; count < Workoutlist.length; count++) { %>
 
-                        <tr>
+                        <tr class="workout-row">
                             <td><%= Workoutlist[count].exerciseName %></td>
                             <td><%= Workoutlist[count].muscleGroup %></td>
                             <td><%= Workoutlist[count].sets %></td>
@@ -72,5 +105,8 @@
         </div>
     </div>
 </main>
+
+<!-- Workout filtering script -->
+<script src="/js/workouts.js"></script>
 
 <%- include('../partials/footer.ejs') %>

@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const app = express();
+const Workout = require('../models/workout');
 
 // Import routes
 let workoutRouter = require('../routes/workouts');
@@ -19,10 +20,37 @@ app.use(express.static(path.join(__dirname, '../public')));
 // Bootstrap and Bootswatch
 app.use('/bootstrap', express.static(path.join(__dirname, '../node_modules/bootstrap')));
 app.use('/bootswatch', express.static(path.join(__dirname, '../node_modules/bootswatch')));
+app.use('/bootstrap-icons', express.static(path.join(__dirname, '../node_modules/bootstrap-icons')));
 
 // Home page
-app.get('/', (req, res) => {
-    res.send('Welcome to FitTrack!');
+// Home page and training statistics
+app.get('/', async(req, res) => {
+    try {
+        const workouts = await Workout.find();
+
+        let totalSets = 0;
+        let totalVolume = 0;
+
+        // Calculate training statistics
+        for(let i = 0; i < workouts.length; i++) {
+            totalSets += workouts[i].sets || 0;
+
+            totalVolume += (workouts[i].sets || 0)
+                * (workouts[i].reps || 0)
+                * (workouts[i].weight || 0);
+        }
+
+        res.render('index', {
+            title: 'Home',
+            totalWorkouts: workouts.length,
+            totalSets: totalSets,
+            totalVolume: totalVolume
+        });
+    }
+    catch(err) {
+        console.log(err);
+        res.status(500).send('Error loading home page');
+    }
 });
 
 // Workout routes

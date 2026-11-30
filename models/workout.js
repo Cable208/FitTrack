@@ -1,21 +1,41 @@
-// Adapted from the INFR3120U in-class Book model.
-// Modified for FitTrack with AI assistance.
+// Adapted from the INFR3120U class Book model
 
 const { default: mongoose } = require("mongoose");
 
-// Define the workout schema
+// Define workout fields and validation rules
 let workoutModel = mongoose.Schema({
-    exerciseName: String,
-    muscleGroup: String,
-    sets: Number,
-    reps: Number,
-    weight: Number,
-    workoutDate: Date,
+    exerciseName: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    muscleGroup: {
+        type: String,
+        required: true
+    },
+    sets: {
+        type: Number,
+        required: true,
+        min: 1
+    },
+    reps: {
+        type: Number,
+        required: true,
+        min: 1
+    },
+    weight: {
+        type: Number,
+        required: true,
+        min: 0
+    },
+    workoutDate: {
+        type: Date,
+        required: true
+    },
     notes: String
 },
 {
     collection: "workouts"
 });
 
-// Export the workout model
 module.exports = mongoose.model('Workout', workoutModel);

@@ -5,7 +5,7 @@ let router = express.Router();
 let mongoose = require('mongoose');
 
 // Connect the router with the workout model
-let Workout = require('../models/Workout');
+let Workout = require('../models/workout');
 
 /* Read Operation */
 router.get('/', async(req, res, next) => {
@@ -89,7 +89,9 @@ router.post('/edit/:id', async(req, res, next) => {
         };
 
         await Workout.findByIdAndUpdate(
-            req.params.id, updatedWorkout
+            req.params.id, 
+            updatedWorkout,
+            { runValidators: true }
         );
 
         res.redirect('/workouts');
@@ -116,4 +118,4 @@ router.post('/delete/:id', async(req, res, next) => {
 });
 
 module.exports = router;
-module.exports = router;
+

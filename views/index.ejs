@@ -1,0 +1,91 @@
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<main class="container">
+
+    <!-- Hero section -->
+    <section class="hero-section">
+        <p class="hero-label">TRAIN. TRACK. TRANSFORM.</p>
+
+        <h1>BUILD YOUR BEST.</h1>
+
+        <p class="hero-description">
+            Track your progress. Stay consistent.
+            Become stronger with FitTrack.
+        </p>
+
+        <a href="/workouts" class="btn btn-primary btn-lg">
+            Explore Workouts
+        </a>
+    </section>
+
+    <!-- Training statistics -->
+    <section class="my-5">
+
+        <h2 class="mb-4">Training Overview</h2>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="stat-card">
+
+                     <i class="bi bi-activity stat-icon"></i>
+                    <p>Workout Records</p>
+                    <h2><%= totalWorkouts %></h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <p>Total Sets</p>
+                    <h2><%= totalSets %></h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <p>Training Volume (lbs)</p>
+                    <h2><%= totalVolume.toLocaleString() %></h2>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Application features -->
+    <section class="my-5">
+
+        <h2 class="mb-4">Your Training. Your Progress.</h2>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <h3>01. Log</h3>
+                    <p>Record your exercises, sets, reps
+                        and weights in one place.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <h3>02. Track</h3>
+                    <p>View your training records and
+                        monitor your workout activity.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <h3>03. Improve</h3>
+                    <p>Stay organized, build consistency
+                        and work towards your fitness goals.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<%- include('partials/footer.ejs') %>

@@ -46,3 +46,84 @@ footer {
     border-color: #a9d94a;
     color: #121212;
 }
+
+/* Home page hero */
+/* Home page hero */
+.hero-section {
+    background:
+        linear-gradient(90deg, rgba(0,0,0,0.92), rgba(0,0,0,0.25)),
+        url('/images/gym.jpg');
+
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #35402d;
+    border-radius: 20px;
+    padding: 100px 40px;
+    min-height: 400px;
+}
+
+/* Dashboard icons */
+.stat-icon {
+    color: #c4f65d;
+    font-size: 28px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+/* Interactive card styling */
+.stat-card, .feature-card {
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover, .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #c4f65d;
+}
+
+/* Training statistics cards */
+.stat-card {
+    background-color: #222222;
+    border: 1px solid #333333;
+    border-radius: 15px;
+    padding: 25px;
+    height: 100%;
+}
+
+.stat-card p {
+    color: #aaaaaa;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    color: #c4f65d;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Application feature cards */
+.feature-card {
+    background-color: #1c1c1c;
+    border: 1px solid #333333;
+    border-radius: 15px;
+    padding: 25px;
+    height: 100%;
+}
+
+.feature-card h3 {
+    color: #c4f65d;
+}
+
+.feature-card p {
+    color: #bbbbbb;
+    margin-bottom: 0;
+}
+
+/* Card hover effects */
+.stat-card, .feature-card {
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover, .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #c4f65d;
+}
