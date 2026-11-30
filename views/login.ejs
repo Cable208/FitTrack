@@ -1,0 +1,40 @@
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<main class="container">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="stat-card text-center">
+
+                <h1>Welcome to FitTrack</h1>
+
+                <p class="mb-4">
+                    Sign in to manage your workouts.
+                </p>
+
+                <a href="/auth/google"
+                    class="btn btn-light w-100 mb-3">
+                    <i class="bi bi-google"></i>
+                    Continue with Google
+                </a>
+
+                <a href="/auth/github"
+                    class="btn btn-outline-light w-100 mb-3">
+                    <i class="bi bi-github"></i>
+                    Continue with GitHub
+                </a>
+
+                <a href="/workouts">
+                    Continue as a guest
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<%- include('partials/footer.ejs') %>

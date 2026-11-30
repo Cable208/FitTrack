@@ -7,6 +7,9 @@ let mongoose = require('mongoose');
 // Connect the router with the workout model
 let Workout = require('../models/workout');
 
+// Authentication middleware
+let requireAuth = require('../middleware/auth');
+
 /* Read Operation */
 router.get('/', async(req, res, next) => {
     try {
@@ -26,14 +29,14 @@ router.get('/', async(req, res, next) => {
 /* Create Operation */
 
 // Display the add workout form
-router.get('/add', (req, res, next) => {
+router.get('/add', requireAuth, (req, res, next) => {
     res.render('workouts/add', {
         title: 'Add Workout'
     });
 });
 
 // Save the workout to MongoDB
-router.post('/add', async(req, res, next) => {
+router.post('/add', requireAuth, async(req, res, next) => {
     try {
         let newWorkout = new Workout({
             exerciseName: req.body.exerciseName,
@@ -55,8 +58,9 @@ router.post('/add', async(req, res, next) => {
 });
 
 /* Update Operation */
+
 // Display the edit workout form
-router.get('/edit/:id', async(req, res, next) => {
+router.get('/edit/:id', requireAuth, async(req, res, next) => {
     try {
         let workout = await Workout.findById(req.params.id);
 
@@ -76,7 +80,7 @@ router.get('/edit/:id', async(req, res, next) => {
 });
 
 // Update the existing workout
-router.post('/edit/:id', async(req, res, next) => {
+router.post('/edit/:id', requireAuth, async(req, res, next) => {
     try {
         let updatedWorkout = {
             exerciseName: req.body.exerciseName,
@@ -89,7 +93,7 @@ router.post('/edit/:id', async(req, res, next) => {
         };
 
         await Workout.findByIdAndUpdate(
-            req.params.id, 
+            req.params.id,
             updatedWorkout,
             { runValidators: true }
         );
@@ -102,10 +106,10 @@ router.post('/edit/:id', async(req, res, next) => {
     }
 });
 
-
 /* Delete Operation */
+
 // Delete a workout from MongoDB
-router.post('/delete/:id', async(req, res, next) => {
+router.post('/delete/:id', requireAuth, async(req, res, next) => {
     try {
         await Workout.findByIdAndDelete(req.params.id);
 
@@ -118,4 +122,3 @@ router.post('/delete/:id', async(req, res, next) => {
 });
 
 module.exports = router;
-
