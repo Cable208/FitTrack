@@ -7,6 +7,7 @@ require('dotenv').config();
 var app = require('./config/app');
 var debug = require('debug')('fittrack:server');
 var http = require('http');
+var connectDB = require('./config/db');
 
 /**
  * Get port from environment and store in Express.
@@ -25,7 +26,16 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-server.listen(port);
+// Connect to MongoDB before starting the server
+connectDB()
+    .then(() => {
+        server.listen(port);
+    })
+    .catch(() => {
+        console.error('Database connection failed');
+        process.exit(1);
+    });
+
 server.on('error', onError);
 server.on('listening', onListening);
 
