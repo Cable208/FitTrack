@@ -1,112 +1,175 @@
 
-# FitTrack
+# FITTRACK.
 
-### INFR3120U — Web and Script Programming
-### Ontario Tech University
+### Train. Track. Transform.
+
+A full-stack, cloud-hosted workout tracking application developed for INFR3120U — Web and Script Programming at Ontario Tech University.
+
+## Live Application
+
+- Website: https://fittrack-mmow.onrender.com
+- GitHub Repository: https://github.com/Cable208/FitTrack
 
 ## Project Overview
 
-FitTrack is a web-based workout tracking application designed to
-help users record, organize, and monitor their strength training
-activities.
+FitTrack is a web-based fitness application designed to help users record, organize, and monitor their strength training activities.
 
-The application provides a centralized workout directory where
-users can manage their exercises, muscle groups, sets, repetitions,
-weights, workout dates, and training notes.
+The application provides an interactive workout directory, live training statistics, and secure authentication through Google and GitHub accounts.
 
-FitTrack aims to promote consistency, organization, and accountability
-through a simple, responsive, and fitness-oriented interface.
+FitTrack promotes consistency, organization, and accountability through a modern, responsive, fitness-oriented interface.
 
 ## Project Objectives
 
-- Develop a functional full-stack web application using ExpressJS.
-- Implement database connectivity using MongoDB Atlas and Mongoose.
-- Provide complete Create, Read, Update, and Delete functionality.
-- Create a professional and responsive user interface.
-- Protect database credentials using environment variables.
+- Develop a full-stack application using Node.js and ExpressJS.
+- Integrate MongoDB Atlas using Mongoose.
+- Implement complete CRUD functionality.
+- Develop a professional and responsive website.
+- Implement Google and GitHub authentication.
+- Restrict database modification to authenticated users.
+- Protect sensitive credentials using environment variables.
 - Deploy the application and database on cloud platforms.
-- Extend the application with Google and GitHub authentication.
 
-## Current Features
+## Features
 
-- Public workout directory
-- Create new workout records
-- View existing workout records
-- Edit workout information
-- Delete workout records
-- Delete confirmation prompt
-- Muscle group selection
-- Workout date tracking
-- Responsive Bootstrap tables and forms
-- Reusable navigation, header, and footer
-- MongoDB Atlas database integration
+### Assignment 3 — CRUD Application
 
-## Planned Features
+- Create workout records.
+- Read and display workout records.
+- Update existing workout records.
+- Delete workout records.
+- Delete confirmation prompt.
+- Public workout directory.
+- Professional home and splash page.
+- Reusable navigation, header, and footer.
+- Responsive Bootstrap design.
+- MongoDB Atlas integration.
 
-- Professional home and splash page
-- Workout statistics dashboard
-- Google account authentication
-- GitHub account authentication
-- Restricted CRUD access for unauthenticated users
-- User login and logout
-- Cloud deployment through Render
+### Assignment 4 — Authentication
+
+- Google OAuth 2.0 authentication.
+- GitHub OAuth authentication.
+- Passport.js authentication management.
+- MongoDB-backed session storage.
+- Login and logout functionality.
+- Server-side authentication middleware.
+- Conditional navigation and workout management controls.
+- Read-only access for unauthenticated visitors.
+
+### Additional Features
+
+- Live training statistics dashboard.
+- Dynamic workout record count.
+- Total sets calculation.
+- Estimated training volume calculation.
+- Exercise name search.
+- Muscle group filtering.
+- Custom fitness-inspired colour palette.
+- Gym photography and hero section.
+- Interactive card hover effects.
+
+## User Access Permissions
+
+| Operation | Guest | Authenticated User |
+|---|---|---|
+| View Home Page | Yes | Yes |
+| View Workouts | Yes | Yes |
+| Search Workouts | Yes | Yes |
+| Filter Workouts | Yes | Yes |
+| Create Workouts | No | Yes |
+| Update Workouts | No | Yes |
+| Delete Workouts | No | Yes |
+
+FitTrack operates as a shared workout directory. Authenticated users can manage workout records, while unauthenticated visitors are restricted to viewing existing information.
+
+Access restrictions are enforced through server-side middleware rather than relying solely on hidden interface buttons.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Node.js | JavaScript runtime environment |
+| Node.js | JavaScript runtime |
 | ExpressJS | Web application framework |
 | MongoDB Atlas | Cloud database |
 | Mongoose | Database modelling and operations |
-| EJS | Dynamic HTML templates |
+| EJS | Dynamic page rendering |
 | Bootstrap | Responsive interface components |
-| Bootswatch Darkly | Website styling foundation |
-| CSS | Custom website styling |
-| JavaScript | Application functionality |
+| Bootswatch Darkly | Website theme |
+| Bootstrap Icons | Interface icons |
+| CSS | Custom styling |
+| JavaScript | Client-side functionality |
+| Passport.js | Authentication management |
+| Passport Google OAuth 2.0 | Google authentication |
+| Passport GitHub2 | GitHub authentication |
+| Express Session | Session management |
+| Connect Mongo | Database-backed session storage |
 | dotenv | Environment variable management |
 | Git | Version control |
-| GitHub | Source code repository |
-| Render | Planned cloud hosting platform |
+| GitHub | Source code hosting |
+| Render | Cloud application hosting |
 
-## Workout Data Structure
+## Database Structure
 
-Each workout record contains the following information:
+### Workout Collection
 
 | Field | Data Type |
 |---|---|
-| Exercise Name | String |
-| Muscle Group | String |
-| Sets | Number |
-| Repetitions | Number |
-| Weight (lbs) | Number |
-| Workout Date | Date |
-| Notes | String |
+| exerciseName | String |
+| muscleGroup | String |
+| sets | Number |
+| reps | Number |
+| weight | Number |
+| workoutDate | Date |
+| notes | String |
 
-## CRUD Operations
+### User Collection
 
-| Operation | HTTP Method | Route |
+| Field | Data Type |
+|---|---|
+| provider | String |
+| providerId | String |
+| displayName | String |
+
+Authentication is handled through Google and GitHub. FitTrack does not store users' account passwords.
+
+## Application Routes
+
+| Method | Route | Description |
 |---|---|---|
-| Read Workouts | GET | /workouts |
-| Display Add Form | GET | /workouts/add |
-| Create Workout | POST | /workouts/add |
-| Display Edit Form | GET | /workouts/edit/:id |
-| Update Workout | POST | /workouts/edit/:id |
-| Delete Workout | POST | /workouts/delete/:id |
+| GET | / | Home page and dashboard |
+| GET | /workouts | Public workout directory |
+| GET | /workouts/add | Display add workout form |
+| POST | /workouts/add | Create workout |
+| GET | /workouts/edit/:id | Display edit workout form |
+| POST | /workouts/edit/:id | Update workout |
+| POST | /workouts/delete/:id | Delete workout |
+| GET | /login | Login page |
+| GET | /auth/google | Google authentication |
+| GET | /auth/google/callback | Google callback |
+| GET | /auth/github | GitHub authentication |
+| GET | /auth/github/callback | GitHub callback |
+| POST | /auth/logout | Logout |
 
-Workout records are stored in MongoDB Atlas and dynamically
-retrieved using Mongoose.
+Create, Update, and Delete routes require authentication.
 
-A confirmation prompt is displayed before a workout record
-is deleted.
+## Training Dashboard
 
-## Design and Customization
+The home page dynamically retrieves workout information from MongoDB to calculate:
 
-FitTrack uses a dark, fitness-inspired visual identity designed
-to provide a modern and professional user experience.
+- Total workout records.
+- Total sets performed.
+- Estimated training volume in pounds.
 
-The design combines the Bootswatch Darkly theme with custom CSS
-to distinguish the application from the in-class Book application.
+Training volume is calculated using:
+
+Training Volume = Sets × Repetitions × Weight
+
+The total is calculated across all recorded exercises and automatically reflects changes to workout records.
+
+## Website Design and Customization
+
+FitTrack combines the Bootswatch Darkly theme with custom CSS to establish a modern, athletic visual identity.
+
+The design is customized to distinguish FitTrack from the INFR3120U in-class Book application.
 
 ### Colour Palette
 
@@ -115,140 +178,230 @@ to distinguish the application from the in-class Book application.
 | Dark Charcoal | #121212 | Main background |
 | Lime Green | #C4F65D | Branding and primary actions |
 | Light Green | #A9D94A | Button hover effects |
+| Dark Grey | #222222 | Dashboard cards |
+| Secondary Grey | #333333 | Borders and visual separation |
 | White | #FFFFFF | Text and contrast |
-| Dark Grey | #333333 | Borders and visual separation |
 
-Custom styling is maintained in public/css/style.css.
+### Design Elements
 
-## Installation and Configuration
+- Responsive Bootstrap navigation.
+- Gym photography with a gradient overlay.
+- Rounded statistics and feature cards.
+- Customized primary action buttons.
+- Responsive workout tables.
+- Consistent typography and spacing.
+- Dedicated authentication interface.
 
-### 1. Clone the Repository
+Custom styling is maintained in `public/css/style.css`.
+
+## Project Structure
+
+```text
+FitTrack/
+├── config/
+│   ├── app.js
+│   ├── db.js
+│   └── passport.js
+├── middleware/
+│   └── auth.js
+├── models/
+│   ├── workout.js
+│   └── user.js
+├── routes/
+│   ├── workouts.js
+│   └── auth.js
+├── public/
+│   ├── css/
+│   │   └── style.css
+│   ├── images/
+│   │   └── gym.jpg
+│   └── js/
+│       └── workouts.js
+├── views/
+│   ├── partials/
+│   │   ├── header.ejs
+│   │   ├── main_nav.ejs
+│   │   └── footer.ejs
+│   ├── workouts/
+│   │   ├── add.ejs
+│   │   ├── edit.ejs
+│   │   └── list.ejs
+│   ├── index.ejs
+│   └── login.ejs
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── README.md
+└── server.js
+```
+
+## Local Installation
+
+### Clone the repository
 
 ```bash
 git clone https://github.com/Cable208/FitTrack.git
 cd FitTrack
 ```
 
-### 2. Install Dependencies
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
+### Configure environment variables
 
-Create a .env file in the root project directory.
+Create a `.env` file in the root project directory with the following variables:
 
 ```env
 PORT=3000
+NODE_ENV=development
 MONGODB_URI=your_mongodb_connection_string
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+GITHUB_CLIENT_ID=your_github_client_id
+GITHUB_CLIENT_SECRET=your_github_client_secret
+SESSION_SECRET=your_session_secret
+BASE_URL=http://localhost:3000
 ```
 
-Replace the placeholder with a valid MongoDB Atlas connection
-string.
+Local OAuth credentials must be configured with the corresponding localhost callback URLs. Separate development OAuth applications may be required.
 
-### 4. Start the Application
+### Start the application
 
 ```bash
 npm start
 ```
 
-### 5. Access the Application
-
-Home page:
+Access the application at:
 
 http://localhost:3000
 
-Workout directory:
+## Security
 
-http://localhost:3000/workouts
+FitTrack implements the following security measures:
 
-## Security and Environment Variables
+- Environment variables for sensitive credentials.
+- Git exclusion of the `.env` file.
+- Server-side authentication middleware.
+- OAuth-based account authentication.
+- MongoDB-backed session storage.
+- HTTP-only session cookies.
+- Secure session cookies in production.
+- OAuth state verification.
+- Delete confirmation before record removal.
 
-Database credentials are stored separately from the application
-source code using a .env file.
+Database credentials, OAuth client secrets, and session secrets are not included in the public source code.
 
-The .gitignore file excludes sensitive environment files and
-installed dependencies from the public GitHub repository.
+## Cloud Deployment
 
-Server-side input validation and authentication will be
-completed before final deployment.
+FitTrack is deployed using Render and MongoDB Atlas.
 
-## Assignment 4 — Authentication Extension
+| Component | Platform |
+|---|---|
+| Web Application | Render |
+| Database | MongoDB Atlas |
+| Source Code | GitHub |
+| Google Authentication | Google Cloud |
+| GitHub Authentication | GitHub OAuth Apps |
 
-FitTrack will be extended to support authentication using
-Google and GitHub accounts.
+Production environment variables are configured through the Render dashboard.
 
-Unauthenticated users will be permitted to view workout
-records only.
+### Production OAuth Callbacks
 
-Authenticated users will be permitted to create, view,
-update, and delete workout records.
+Google:
 
-Authentication restrictions will be enforced through
-server-side middleware.
+https://fittrack-mmow.onrender.com/auth/google/callback
+
+GitHub:
+
+https://fittrack-mmow.onrender.com/auth/github/callback
 
 ## Code and Resource References
 
 ### INFR3120U Class Project
 
-The in-class Book application provided the foundation for:
+The INFR3120U in-class Book application provided the foundation for the following components:
 
-- ExpressJS application structure
-- Server configuration
-- Mongoose model structure
-- Express router structure
-- Database retrieval using Mongoose
-- EJS listing templates
-- Reusable header, navigation, and footer components
+- ExpressJS application architecture.
+- Server configuration.
+- Express router structure.
+- Mongoose database model structure.
+- MongoDB collection retrieval.
+- EJS table rendering.
+- Reusable header, navigation, and footer templates.
 
-These components were adapted to support FitTrack's workout
-tracking functionality.
+The class project structure was adapted to support FitTrack's workout data model, functionality, and website design.
 
-### Design and Styling References
+### Design and Styling Resources
 
-- Bootstrap:
-  https://getbootstrap.com/
+**Bootstrap**
 
-- Bootswatch Darkly Theme:
-  https://bootswatch.com/darkly/
+https://getbootstrap.com/
 
-The Bootswatch Darkly stylesheet is used as the application's
-styling foundation. Additional custom CSS is used to establish
-FitTrack's branding, colour palette, spacing, and layout.
+Used for responsive layouts, navigation, tables, forms, buttons, and interface components.
+
+**Bootswatch Darkly Theme**
+
+https://bootswatch.com/darkly/
+
+Used as the application's primary stylesheet foundation. The theme is installed through npm and served locally through Express. Additional CSS customizes the colour palette, branding, dashboard cards, hero section, and responsive layout.
+
+**Bootstrap Icons**
+
+https://icons.getbootstrap.com/
+
+Used for dashboard and authentication interface icons.
+
+**Unsplash Photography**
+
+Photographer: Eduardo Cano Photo Co.
+
+https://unsplash.com/photos/7ltjONcH_mI
+
+The gym photograph is used as the home page hero background.
+
+Unsplash License:
+
+https://unsplash.com/license
 
 ### Technical Documentation
 
-- Node.js: https://nodejs.org/
+The following resources provide technical references for the frameworks, libraries, and services used in FitTrack:
+
+- Node.js: https://nodejs.org/docs/latest/api/
 - ExpressJS: https://expressjs.com/
-- MongoDB: https://www.mongodb.com/docs/
+- MongoDB Atlas: https://www.mongodb.com/docs/atlas/
 - Mongoose: https://mongoosejs.com/docs/
+- Mongoose Validation: https://mongoosejs.com/docs/validation.html
 - EJS: https://ejs.co/
 - MDN Web Docs: https://developer.mozilla.org/
+- Passport.js: https://www.passportjs.org/
+- Passport Google OAuth 2.0: https://www.passportjs.org/packages/passport-google-oauth20/
+- Passport GitHub2: https://www.passportjs.org/packages/passport-github2/
+- Express Session: https://github.com/expressjs/session
+- Connect Mongo: https://github.com/jdesboeufs/connect-mongo
+- Google OAuth 2.0: https://developers.google.com/identity/protocols/oauth2
+- GitHub OAuth Apps: https://docs.github.com/en/apps/oauth-apps
 - Render: https://render.com/docs
 
-These resources are relevant technical references for the
-development and deployment of the application.
+## Academic Project
 
-### Development Assistance
+Course: INFR3120U — Web and Script Programming
 
-ChatGPT provided development guidance, code adaptation examples,
-CRUD implementation examples, styling suggestions, and
-troubleshooting assistance.
+Institution: Ontario Tech University
 
-## Deployment Status
+Academic Year: Fall 2026
 
-Currently under development and tested locally.
+Assignment 3: Full-Stack CRUD Application
 
-Database hosting: MongoDB Atlas
+Assignment 4: Google and GitHub Authentication
 
-Application hosting: Render (planned)
+This project was developed for educational purposes. Third-party libraries, stylesheets, and photographs remain subject to their respective licenses.
 
-## License
+---
 
-The project was developed for educational purposes as part of
-INFR3120U — Web and Script Programming at Ontario Tech University.
+**FITTRACK. — Train. Track. Transform.**
 
-Third-party libraries and stylesheets remain subject to their
-respective licenses.
-    
+© 2026 FitTrack.
