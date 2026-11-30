@@ -1,0 +1,48 @@
+/* Main website layout */
+body {
+    background-color: #121212;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* FitTrack branding */
+.navbar-brand {
+    color: #c4f65d;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.navbar-brand:hover {
+    color: #ffffff;
+}
+
+/* Main content spacing */
+main {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Page headings */
+h1 {
+    color: #c4f65d;
+}
+
+/* Footer styling */
+footer {
+    border-top: 1px solid #333333;
+}
+
+/* Primary action buttons */
+.btn-primary {
+    background-color: #c4f65d;
+    border-color: #c4f65d;
+    color: #121212;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #a9d94a;
+    border-color: #a9d94a;
+    color: #121212;
+}

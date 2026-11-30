@@ -13,6 +13,7 @@
   "type": "commonjs",
   "dependencies": {
     "bootstrap": "^5.3.9",
+    "bootswatch": "^5.3.8",
     "debug": "^4.4.3",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",

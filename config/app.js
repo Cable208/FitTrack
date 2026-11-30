@@ -1,23 +1,31 @@
 const express = require('express');
 const path = require('path');
-
 const app = express();
 
-// Configure EJS view engine
+// Import routes
+let workoutRouter = require('../routes/workouts');
+
+// Configure EJS
 app.set('views', path.join(__dirname, '../views'));
 app.set('view engine', 'ejs');
 
-// Configure middleware
+// Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// Serve static files
+// Static files
 app.use(express.static(path.join(__dirname, '../public')));
 
-// Home page route
+// Bootstrap and Bootswatch
+app.use('/bootstrap', express.static(path.join(__dirname, '../node_modules/bootstrap')));
+app.use('/bootswatch', express.static(path.join(__dirname, '../node_modules/bootswatch')));
+
+// Home page
 app.get('/', (req, res) => {
     res.send('Welcome to FitTrack!');
 });
 
-// Export application
+// Workout routes
+app.use('/workouts', workoutRouter);
+
 module.exports = app;

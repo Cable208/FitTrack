@@ -1,0 +1,76 @@
+<!-- Adapted from the INFR3120U class Books list template -->
+
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<!-- Main content -->
+<main class="container">
+    <div class="row">
+        <div class="col-md-12">
+
+            <h1><%= title %></h1>
+
+            <!-- Add workout button -->
+            <a href="/workouts/add" class="btn btn-primary mb-3">
+                + Log Workout
+            </a>
+
+            <!-- Workout directory -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover">
+
+                    <!-- Header row -->
+                    <tr>
+                        <th>Exercise</th>
+                        <th>Muscle Group</th>
+                        <th>Sets</th>
+                        <th>Reps</th>
+                        <th>Weight (lbs)</th>
+                        <th>Date</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+
+                    <!-- Display workout records -->
+                    <% for(let count = 0; count < Workoutlist.length; count++) { %>
+
+                        <tr>
+                            <td><%= Workoutlist[count].exerciseName %></td>
+                            <td><%= Workoutlist[count].muscleGroup %></td>
+                            <td><%= Workoutlist[count].sets %></td>
+                            <td><%= Workoutlist[count].reps %></td>
+                            <td><%= Workoutlist[count].weight %></td>
+                            <td><%= Workoutlist[count].workoutDate ? Workoutlist[count].workoutDate.toISOString().split('T')[0] : '' %></td>
+                            <td><%= Workoutlist[count].notes %></td>
+
+                            <!-- Workout actions -->
+                            <td>
+                                <a href="/workouts/edit/<%= Workoutlist[count]._id %>"
+                                    class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <!-- Delete with confirmation -->
+                                <form method="POST"
+                                    action="/workouts/delete/<%= Workoutlist[count]._id %>"
+                                    class="d-inline"
+                                    onsubmit="return confirm('Are you sure you want to delete this workout?');">
+
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer.ejs') %>
